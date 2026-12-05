@@ -65,7 +65,7 @@ local AUTO_JUMP_MIN_INTERVAL = 0.1 -- seconds between auto jumps (safety limit)
 --                 whose VirtualInputManager supports SendTouchEvent). Also sets Humanoid.Jump.
 --   "auto"     -> starts with "humanoid" and goes on to the next method by itself
 --                 when the character does not leave the ground
-local JUMP_METHOD = "auto"
+local JUMP_METHOD = "tap"
 
 -- "tap" method: where the virtual touch lands relative to the jump button centre, in pixels.
 -- Leave at 0, 0; nudge it only if debug shows the taps miss the button.
@@ -76,7 +76,7 @@ local AUTO_FALLBACK_AFTER = 3 -- failed tries in a row before "auto" tries the n
 -- auto jump fires. Gives the game's landing animation / Landed state time to show,
 -- so you do not look like you are jumping from mid-air. 0 = jump on the very first
 -- grounded frame. Try 0.08 - 0.2 and raise it if the landing still gets skipped.
-local AUTO_JUMP_LANDING_DELAY = 0.12
+local AUTO_JUMP_LANDING_DELAY = 0.07
 
 -- Extra GUI objects (matched by name, any case) that count as "holding jump" while
 -- touched. Use this when your game has its own jump button instead of Roblox's.
@@ -89,7 +89,7 @@ local AIR_PRESS_PRESSED_SECONDS = 0.2
 
 -- DEBUG: prints what the script sees and copies a short log to the clipboard
 -- every time you let go of the jump button. Set to false when it works.
-local DEBUG = false
+local DEBUG = true
 
 local STEP_NAME = "JumpAssistStep"
 local LOOK_PROPS = { "Image", "ImageRectOffset", "ImageRectSize", "ImageColor3", "ImageTransparency" }
