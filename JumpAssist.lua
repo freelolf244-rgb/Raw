@@ -65,7 +65,7 @@ local AUTO_JUMP_MIN_INTERVAL = 0.1 -- seconds between auto jumps (safety limit)
 --                 whose VirtualInputManager supports SendTouchEvent). Also sets Humanoid.Jump.
 --   "auto"     -> starts with "humanoid" and goes on to the next method by itself
 --                 when the character does not leave the ground
-local JUMP_METHOD = "auto"
+local JUMP_METHOD = "tap"
 
 -- "tap" method: where the virtual touch lands relative to the jump button centre, in pixels.
 -- Leave at 0, 0; nudge it only if debug shows the taps miss the button.
@@ -103,7 +103,7 @@ local AIR_PRESS_PRESSED_SECONDS = 0.2
 
 -- DEBUG: prints what the script sees and copies a short log to the clipboard
 -- every time you let go of the jump button. Set to false when it works.
-local DEBUG = false
+local DEBUG = true
 
 local STEP_NAME = "JumpAssistStep"
 local LOOK_PROPS = { "Image", "ImageRectOffset", "ImageRectSize", "ImageColor3", "ImageTransparency" }
