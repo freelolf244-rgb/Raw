@@ -75,7 +75,7 @@ local TAP_OFFSET = Vector2.new(0, 0)
 -- jumping about 0.03-0.04 s after the virtual touch was RELEASED, so a shorter touch makes
 -- the jump come sooner. 0.02 is about one or two frames; raise it if the game stops
 -- reacting to the tap.
-local TAP_HOLD_SECONDS = 0.02
+local TAP_HOLD_SECONDS = 0.01
 local AUTO_FALLBACK_AFTER = 3 -- failed tries in a row before "auto" tries the next method
 
 -- How long (seconds) the character must stay on the ground after landing before the
@@ -83,7 +83,7 @@ local AUTO_FALLBACK_AFTER = 3 -- failed tries in a row before "auto" tries the n
 -- so you do not look like you are jumping from mid-air. 0 = jump on the very first
 -- grounded frame. In the logs a press about 0.05 s after landing or earlier was ignored by
 -- the game, so stay at 0.06 or more; raise it if some jumps do not happen.
-local AUTO_JUMP_LANDING_DELAY = 0.07
+local AUTO_JUMP_LANDING_DELAY = 0.04
 
 -- One jump try (one tap) per landing. With false, the script repeats the try every
 -- AUTO_JUMP_MIN_INTERVAL seconds until the character leaves the ground, which can be
@@ -103,7 +103,7 @@ local AIR_PRESS_PRESSED_SECONDS = 0.2
 
 -- DEBUG: prints what the script sees and copies a short log to the clipboard
 -- every time you let go of the jump button. Set to false when it works.
-local DEBUG = true
+local DEBUG = false
 
 local STEP_NAME = "JumpAssistStep"
 local LOOK_PROPS = { "Image", "ImageRectOffset", "ImageRectSize", "ImageColor3", "ImageTransparency" }
