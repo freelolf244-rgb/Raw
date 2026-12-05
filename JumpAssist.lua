@@ -76,7 +76,7 @@ local AUTO_FALLBACK_AFTER = 3 -- failed tries in a row before "auto" tries the n
 -- auto jump fires. Gives the game's landing animation / Landed state time to show,
 -- so you do not look like you are jumping from mid-air. 0 = jump on the very first
 -- grounded frame. Try 0.08 - 0.2 and raise it if the landing still gets skipped.
-local AUTO_JUMP_LANDING_DELAY = 0.06
+local AUTO_JUMP_LANDING_DELAY = 0.05
 
 -- One jump try (one tap) per landing. With false, the script repeats the try every
 -- AUTO_JUMP_MIN_INTERVAL seconds until the character leaves the ground, which can be
