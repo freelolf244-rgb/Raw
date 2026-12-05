@@ -52,7 +52,7 @@ end
 local ENABLE_JUMP_VISUAL = true   -- the jump button look (part 1)
 
 local AUTO_JUMP_ENABLED = true    -- auto jump (part 2)
-local AUTO_JUMP_MODE = "hold"     -- "hold" or "always"
+local AUTO_JUMP_MODE = "always"     -- "hold" or "always"
 local AUTO_JUMP_MIN_INTERVAL = 0.1 -- seconds between auto jumps (safety limit)
 
 -- How the jump is triggered on landing:
