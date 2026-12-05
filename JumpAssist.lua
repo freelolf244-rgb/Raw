@@ -65,18 +65,25 @@ local AUTO_JUMP_MIN_INTERVAL = 0.1 -- seconds between auto jumps (safety limit)
 --                 whose VirtualInputManager supports SendTouchEvent). Also sets Humanoid.Jump.
 --   "auto"     -> starts with "humanoid" and goes on to the next method by itself
 --                 when the character does not leave the ground
-local JUMP_METHOD = "tap"
+local JUMP_METHOD = "auto"
 
 -- "tap" method: where the virtual touch lands relative to the jump button centre, in pixels.
 -- Leave at 0, 0; nudge it only if debug shows the taps miss the button.
 local TAP_OFFSET = Vector2.new(0, 0)
+
+-- How long the virtual touch stays down, in seconds. In the logs the character started
+-- jumping about 0.03-0.04 s after the virtual touch was RELEASED, so a shorter touch makes
+-- the jump come sooner. 0.02 is about one or two frames; raise it if the game stops
+-- reacting to the tap.
+local TAP_HOLD_SECONDS = 0.02
 local AUTO_FALLBACK_AFTER = 3 -- failed tries in a row before "auto" tries the next method
 
 -- How long (seconds) the character must stay on the ground after landing before the
 -- auto jump fires. Gives the game's landing animation / Landed state time to show,
 -- so you do not look like you are jumping from mid-air. 0 = jump on the very first
--- grounded frame. Try 0.08 - 0.2 and raise it if the landing still gets skipped.
-local AUTO_JUMP_LANDING_DELAY = 0.09
+-- grounded frame. In the logs a press about 0.05 s after landing or earlier was ignored by
+-- the game, so stay at 0.06 or more; raise it if some jumps do not happen.
+local AUTO_JUMP_LANDING_DELAY = 0.07
 
 -- One jump try (one tap) per landing. With false, the script repeats the try every
 -- AUTO_JUMP_MIN_INTERVAL seconds until the character leaves the ground, which can be
@@ -96,7 +103,7 @@ local AIR_PRESS_PRESSED_SECONDS = 0.2
 
 -- DEBUG: prints what the script sees and copies a short log to the clipboard
 -- every time you let go of the jump button. Set to false when it works.
-local DEBUG = true
+local DEBUG = false
 
 local STEP_NAME = "JumpAssistStep"
 local LOOK_PROPS = { "Image", "ImageRectOffset", "ImageRectSize", "ImageColor3", "ImageTransparency" }
@@ -478,7 +485,7 @@ local function tapJumpButton()
 		return false
 	end
 	log(string.format("tap at %.0f, %.0f", p.X, p.Y))
-	task.delay(0.05, function()
+	task.delay(TAP_HOLD_SECONDS, function()
 		pcall(function()
 			VirtualInputManager:SendTouchEvent(TAP_TOUCH_ID, Enum.UserInputState.End.Value, p.X, p.Y)
 		end)
@@ -639,6 +646,11 @@ _G.JumpAssist = {
 			AUTO_JUMP_MODE = mode
 		end
 	end,
+	SetTapHold = function(seconds)
+		if type(seconds) == "number" and seconds >= 0 then
+			TAP_HOLD_SECONDS = seconds
+		end
+	end,
 	SetLandingDelay = function(seconds)
 		if type(seconds) == "number" and seconds >= 0 then
 			AUTO_JUMP_LANDING_DELAY = seconds
@@ -678,5 +690,5 @@ _G.JumpAssistCleanup = function()
 	_G.JumpAssist = nil
 end
 
-log("JumpAssist v2.3 loaded")
+log("JumpAssist v2.4 loaded")
 print("[JumpAssist] Loaded (auto jump: " .. AUTO_JUMP_MODE .. ", method: " .. JUMP_METHOD .. ", debug " .. (DEBUG and "ON" or "OFF") .. ")")
