@@ -83,14 +83,14 @@ local AUTO_FALLBACK_AFTER = 3 -- failed tries in a row before "auto" tries the n
 -- so you do not look like you are jumping from mid-air. 0 = jump on the very first
 -- grounded frame. In the logs a press about 0.05 s after landing or earlier was ignored by
 -- the game, so stay at 0.06 or more; raise it if some jumps do not happen.
-local AUTO_JUMP_LANDING_DELAY = 0.03
+local AUTO_JUMP_LANDING_DELAY = 0.01
 
 -- One jump try (one tap) per landing. With false, the script repeats the try every
 -- AUTO_JUMP_MIN_INTERVAL seconds until the character leaves the ground, which can be
 -- several taps for a single landing. With true, if a try does not make the character
 -- leave the ground, it tries once more after AUTO_JUMP_RETRY_AFTER seconds.
 local AUTO_JUMP_ONCE_PER_LANDING = true
-local AUTO_JUMP_RETRY_AFTER = 0.3
+local AUTO_JUMP_RETRY_AFTER = 0.1
 
 -- Extra GUI objects (matched by name, any case) that count as "holding jump" while
 -- touched. Use this when your game has its own jump button instead of Roblox's.
