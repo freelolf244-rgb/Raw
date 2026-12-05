@@ -89,7 +89,7 @@ local AIR_PRESS_PRESSED_SECONDS = 0.2
 
 -- DEBUG: prints what the script sees and copies a short log to the clipboard
 -- every time you let go of the jump button. Set to false when it works.
-local DEBUG = true
+local DEBUG = false
 
 local STEP_NAME = "JumpAssistStep"
 local LOOK_PROPS = { "Image", "ImageRectOffset", "ImageRectSize", "ImageColor3", "ImageTransparency" }
